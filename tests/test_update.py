@@ -1,4 +1,5 @@
 import argparse
+import json
 
 import pytest
 
@@ -32,6 +33,34 @@ def test_branch_update_detected_and_cached_for_a_day(calls):
     assert len(calls) == 1
     update.check(now=1000 + update.CHECK_EVERY + 1)
     assert len(calls) == 2
+
+
+@pytest.mark.parametrize("legacy_cache", [True, False])
+def test_reinstall_on_same_branch_ignores_cached_old_revision(calls, legacy_cache):
+    update.record("main", "a" * 40)
+    update.cache_latest(update.Installed("main", "a" * 40), "c" * 40, now=1000)
+    assert update.check(now=1000) == "c" * 40
+    if legacy_cache:
+        cache = update._read(update._cache_file())
+        cache.pop("current")
+        update._cache_file().write_text(json.dumps(cache))
+
+    # The shell installer rewrites the install record independently of the startup cache.
+    update._install_file().write_text(json.dumps({"ref": "main", "sha": "b" * 40}))
+    assert update.check(now=1100) is None
+    assert update.check(now=1200) is None
+    assert len(calls) == 1
+
+
+@pytest.mark.parametrize("check_only", [True, False])
+def test_explicit_update_refreshes_startup_cache_when_already_current(calls, check_only):
+    update.record("main", "b" * 40)
+    update.cache_latest(update.Installed("main", "b" * 40), "a" * 40)
+    assert update.check() == "a" * 40
+
+    assert cli_update.run(argparse.Namespace(check=check_only, ref=None)) == 0
+    assert update.check() is None
+    assert len(calls) == 1
 
 
 def test_up_to_date_and_tag_installs(calls):

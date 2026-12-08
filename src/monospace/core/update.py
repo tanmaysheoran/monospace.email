@@ -2,8 +2,9 @@
 
 The installer (and `monospace update`) records what was installed in ``data/install.json``:
 ``{"ref": "main" | "v0.2.0", "sha": "<commit>"}``. A branch ref is tracked by commit SHA; a
-``v*`` tag ref is tracked by the latest GitHub release. The GitHub lookup runs at most once
-a day (cached in ``data/update-check.json``); no record (dev / editable install) → no check.
+``v*`` tag ref is tracked by the latest GitHub release. Startup checks cache the GitHub result
+for a day per installed revision in ``data/update-check.json``. No install record means no
+startup check for a dev or editable install.
 """
 
 from __future__ import annotations
@@ -116,24 +117,40 @@ def notes(inst: Installed | None, newest: str, limit: int = 20) -> list[str]:
     return clipped + (["  …"] if len(out) > limit else [])
 
 
+def cache_latest(inst: Installed, newest: str, *, now: float | None = None) -> None:
+    try:
+        _cache_file().write_text(json.dumps({
+            "ref": inst.ref,
+            "current": inst.current,
+            "latest": newest,
+            "checked_at": time.time() if now is None else now,
+        }))
+    except OSError:
+        pass
+
+
 def check(*, force: bool = False, now: float | None = None) -> str | None:
-    """The newer version id if one exists, else None. Never raises; network at most daily."""
+    """Return the available update, refreshing the cache after a day or an install change."""
     inst = installed()
     if inst is None or not inst.current:
         return None
     now = time.time() if now is None else now
     cache = _read(_cache_file())
-    if not force and cache.get("ref") == inst.ref and now - float(cache.get("checked_at", 0)) < CHECK_EVERY:
+    checked_at = cache.get("checked_at")
+    if (
+        not force
+        and cache.get("ref") == inst.ref
+        and cache.get("current") == inst.current
+        and isinstance(checked_at, (int, float))
+        and now - checked_at < CHECK_EVERY
+    ):
         newest = str(cache.get("latest") or "")
     else:
         try:
             newest = latest(inst)
         except (UpdateError, KeyError, ValueError):
             return None
-        try:
-            _cache_file().write_text(json.dumps({"ref": inst.ref, "latest": newest, "checked_at": now}))
-        except OSError:
-            pass
+        cache_latest(inst, newest, now=now)
     return newest if newest and newest != inst.current else None
 
 

@@ -23,11 +23,14 @@ def run(args: argparse.Namespace) -> int:
     except (update.UpdateError, KeyError, ValueError) as exc:
         info(f"error: {exc}")
         return 1
-    current = inst.current if inst and inst.ref == target.ref else ""
+    tracked = inst if inst and inst.ref == target.ref else None
+    current = tracked.current if tracked else ""
+    if tracked and current:
+        update.cache_latest(tracked, newest)
     if newest == current:
         info(f"monospace is up to date ({target.ref} @ {update.short(newest)})")
         return 0
-    changes = update.notes(inst if inst and inst.ref == target.ref else None, newest)
+    changes = update.notes(tracked, newest)
     if changes:
         info("what's new:\n" + "\n".join(changes) + "\n")
     if args.check:
