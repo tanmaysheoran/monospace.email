@@ -22,7 +22,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-REPO_URL = "https://github.com/scaryshinyglasses/monospace.email"
+REPO_URL = "https://github.com/tanmaysheoran/monospace.email"
 START, END = "<!-- release-notes:start -->", "<!-- release-notes:end -->"
 LATEST = 8
 UNRELEASED = "Unreleased"

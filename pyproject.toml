@@ -33,8 +33,8 @@ dependencies = [
 
 [project.urls]
 Homepage = "https://monospace.arp244.dev"
-Repository = "https://github.com/scaryshinyglasses/monospace.email"
-Issues = "https://github.com/scaryshinyglasses/monospace.email/issues"
+Repository = "https://github.com/tanmaysheoran/monospace.email"
+Issues = "https://github.com/tanmaysheoran/monospace.email/issues"
 
 [project.scripts]
 monospace = "monospace.cli.main:main"

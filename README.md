@@ -4,7 +4,7 @@
 
 **Email in your terminal, with real images, animated GIFs, a mouse, and an AI you can trust with it.**
 
-[![CI](https://github.com/scaryshinyglasses/monospace.email/actions/workflows/ci.yml/badge.svg)](https://github.com/scaryshinyglasses/monospace.email/actions/workflows/ci.yml)
+[![CI](https://github.com/tanmaysheoran/monospace.email/actions/workflows/ci.yml/badge.svg)](https://github.com/tanmaysheoran/monospace.email/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white)
 ![macOS](https://img.shields.io/badge/macOS-supported-000?logo=apple&logoColor=white)
 ![Linux](https://img.shields.io/badge/Linux-supported-FCC624?logo=linux&logoColor=black)
@@ -79,16 +79,16 @@ A local SQLite cache with full-text search, and new mail pushed over IMAP IDLE.
 
 **Unreleased**
 
-- Fix circular import in Gmail MCP startup path ([d4608c9](https://github.com/scaryshinyglasses/monospace.email/commit/d4608c9))
-- Add Google Gmail MCP transport with policy-driven endpoints and account migration ([9d8f4b8](https://github.com/scaryshinyglasses/monospace.email/commit/9d8f4b8))
-- Sync Drafts and Sent safely after scheduled delivery ([1ec0942](https://github.com/scaryshinyglasses/monospace.email/commit/1ec0942))
-- Add email and draft scheduling (TUI, CLI, MCP) ([4e7783d](https://github.com/scaryshinyglasses/monospace.email/commit/4e7783d))
-- Add Antigravity CLI (agy) support to monospace mcp install ([8eeba42](https://github.com/scaryshinyglasses/monospace.email/commit/8eeba42))
-- Use a fresh Message-ID when replacing Gmail drafts ([2a5e12c](https://github.com/scaryshinyglasses/monospace.email/commit/2a5e12c))
-- Make MCP batch read-only ([8637f82](https://github.com/scaryshinyglasses/monospace.email/commit/8637f82))
-- MCP: fewer round trips — filters, multi-id tools, where targets, batch ([6516622](https://github.com/scaryshinyglasses/monospace.email/commit/6516622))
+- Fix circular import in Gmail MCP startup path ([d4608c9](https://github.com/tanmaysheoran/monospace.email/commit/d4608c9))
+- Add Google Gmail MCP transport with policy-driven endpoints and account migration ([9d8f4b8](https://github.com/tanmaysheoran/monospace.email/commit/9d8f4b8))
+- Sync Drafts and Sent safely after scheduled delivery ([1ec0942](https://github.com/tanmaysheoran/monospace.email/commit/1ec0942))
+- Add email and draft scheduling (TUI, CLI, MCP) ([4e7783d](https://github.com/tanmaysheoran/monospace.email/commit/4e7783d))
+- Add Antigravity CLI (agy) support to monospace mcp install ([8eeba42](https://github.com/tanmaysheoran/monospace.email/commit/8eeba42))
+- Use a fresh Message-ID when replacing Gmail drafts ([2a5e12c](https://github.com/tanmaysheoran/monospace.email/commit/2a5e12c))
+- Make MCP batch read-only ([8637f82](https://github.com/tanmaysheoran/monospace.email/commit/8637f82))
+- MCP: fewer round trips — filters, multi-id tools, where targets, batch ([6516622](https://github.com/tanmaysheoran/monospace.email/commit/6516622))
 
-[Full changelog](CHANGELOG.md) · [Releases](https://github.com/scaryshinyglasses/monospace.email/releases)
+[Full changelog](CHANGELOG.md) · [Releases](https://github.com/tanmaysheoran/monospace.email/releases)
 <!-- release-notes:end -->
 
 ## Install
@@ -108,8 +108,8 @@ It installs [uv](https://docs.astral.sh/uv/) if you don't have it. uv then fetch
 
 ```sh
 # with uv or pipx directly
-uv tool install git+https://github.com/scaryshinyglasses/monospace.email
-pipx install git+https://github.com/scaryshinyglasses/monospace.email
+uv tool install git+https://github.com/tanmaysheoran/monospace.email
+pipx install git+https://github.com/tanmaysheoran/monospace.email
 
 # a specific version
 curl -fsSL https://monospace.arp244.dev/install.sh | MONOSPACE_REF=v0.1.0 sh
@@ -369,7 +369,7 @@ Settings (`[settings]` in config.toml): `images`, `remote_images`, `download_dir
 ## Development
 
 ```sh
-git clone https://github.com/scaryshinyglasses/monospace.email && cd monospace.email
+git clone https://github.com/tanmaysheoran/monospace.email && cd monospace.email
 uv sync
 uv run pytest              # core, SMTP, MCP and Textual UI tests
 uv run monospace

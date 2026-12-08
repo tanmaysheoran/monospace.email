@@ -10,7 +10,7 @@
 #   sh install.sh --uninstall remove the command (config + mail cache are kept)
 set -eu
 
-REPO="scaryshinyglasses/monospace.email"
+REPO="tanmaysheoran/monospace.email"
 REF="${MONOSPACE_REF:-main}"
 PY="${MONOSPACE_PYTHON:-3.12}"
 

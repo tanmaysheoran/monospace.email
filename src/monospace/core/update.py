@@ -20,7 +20,7 @@ from pathlib import Path
 
 from monospace.core import paths
 
-REPO = "scaryshinyglasses/monospace.email"
+REPO = "tanmaysheoran/monospace.email"
 API = f"https://api.github.com/repos/{REPO}"
 CHECK_EVERY = 24 * 3600
 _TAG = re.compile(r"^v\d+(\.\d+)*")

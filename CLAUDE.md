@@ -1,7 +1,7 @@
 # CLAUDE.md — monospace.email
 
 Terminal email client (Textual) + CLI + MCP server. Command `monospace`, package `monospace`,
-repo github.com/scaryshinyglasses/monospace.email (MIT, open source). Runs on macOS and
+repo github.com/tanmaysheoran/monospace.email (MIT, open source). Runs on macOS and
 headless Linux (no display, no keyring, `TERM=linux`) — keep it that way.
 
 ## Commands
