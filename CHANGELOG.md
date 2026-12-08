@@ -6,6 +6,8 @@ only adds commits it hasn't seen. Releases: https://github.com/tanmaysheoran/mon
 
 ## Unreleased
 
+- Update repository links to tanmaysheoran/monospace.email ([1fc77c6](https://github.com/tanmaysheoran/monospace.email/commit/1fc77c6))
+- Refresh update check cache when installed revision changes ([5d800fa](https://github.com/tanmaysheoran/monospace.email/commit/5d800fa))
 - Fix circular import in Gmail MCP startup path ([d4608c9](https://github.com/tanmaysheoran/monospace.email/commit/d4608c9))
 - Add Google Gmail MCP transport with policy-driven endpoints and account migration ([9d8f4b8](https://github.com/tanmaysheoran/monospace.email/commit/9d8f4b8))
 - Sync Drafts and Sent safely after scheduled delivery ([1ec0942](https://github.com/tanmaysheoran/monospace.email/commit/1ec0942))

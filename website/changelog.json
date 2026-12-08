@@ -6,6 +6,16 @@
       "date": null,
       "entries": [
         {
+          "text": "Update repository links to tanmaysheoran/monospace.email",
+          "sha": "1fc77c6",
+          "url": "https://github.com/tanmaysheoran/monospace.email/commit/1fc77c6"
+        },
+        {
+          "text": "Refresh update check cache when installed revision changes",
+          "sha": "5d800fa",
+          "url": "https://github.com/tanmaysheoran/monospace.email/commit/5d800fa"
+        },
+        {
           "text": "Fix circular import in Gmail MCP startup path",
           "sha": "d4608c9",
           "url": "https://github.com/tanmaysheoran/monospace.email/commit/d4608c9"
