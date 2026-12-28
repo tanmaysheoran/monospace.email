@@ -138,21 +138,21 @@ def readme_block(sections: list[Section]) -> str:
 
 
 def html_block(sections: list[Section]) -> str:
+    """The website's "Latest changes" section: a terminal window listing commits, styled by website/styles.css."""
     esc = html.escape
-    parts = ['<section class="notes-section wrap" id="whats-new" aria-labelledby="whats-new-title">',
-             '<div class="section-heading"><span class="eyebrow">CHANGELOG / WHAT\'S NEW</span>'
-             '<h2 id="whats-new-title">Fresh off<br><em>the main branch.</em></h2>'
-             '<p>Every push to main lands here. <code>monospace update</code> brings it home.</p></div>',
-             '<div class="notes-list">']
+    parts = ['<section class="section" id="changes" aria-labelledby="changes-h">', '<div class="wrap">',
+             '<div class="grid split fill">',
+             '<div class="span-5 split__text"><h2 id="changes-h">Latest changes to the client</h2>'
+             '<p>The newest commits, straight from the repository. <code>monospace update</code> installs them. '
+             f'<a class="link" href="{REPO_URL}/blob/main/CHANGELOG.md">Read the changelog</a></p></div>',
+             '<div class="span-7 start-6 split__shot"><div class="tui term log" data-ui data-visual>']
     for s in latest(sections):
-        parts.append(f'<div class="notes-group"><h3>{esc(_label(s))}</h3><ul>')
+        parts.append(f'<h3>{esc(_label(s))}</h3><ul>')
         for e in s.entries:
-            link = (f' <a href="{esc(REPO_URL)}/commit/{esc(e.sha)}">{esc(e.sha)}</a>' if e.sha else "")
-            parts.append(f"<li>{esc(e.text)}{link}</li>")
-        parts.append("</ul></div>")
-    parts += ['</div>', f'<p class="notes-more"><a href="{REPO_URL}/blob/main/CHANGELOG.md">Full changelog '
-              '<span aria-hidden="true">↗</span></a><a href="' + REPO_URL + '/releases">Releases '
-              '<span aria-hidden="true">↗</span></a></p>', "</section>"]
+            sha = f'<a href="{esc(REPO_URL)}/commit/{esc(e.sha)}">{esc(e.sha)}</a>' if e.sha else ""
+            parts.append(f"<li><span>{esc(e.text)}</span>{sha}</li>")
+        parts.append("</ul>")
+    parts += ["</div></div>", "</div>", "</div>", "</section>"]
     return "\n".join(parts)
 
 
