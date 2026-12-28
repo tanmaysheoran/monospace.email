@@ -79,6 +79,7 @@ A local SQLite cache with full-text search, and new mail pushed over IMAP IDLE.
 
 **Unreleased**
 
+- Redesign the website with a playable copy of the client ([b6e305c](https://github.com/tanmaysheoran/monospace.email/commit/b6e305c))
 - Update repository links to tanmaysheoran/monospace.email ([1fc77c6](https://github.com/tanmaysheoran/monospace.email/commit/1fc77c6))
 - Refresh update check cache when installed revision changes ([5d800fa](https://github.com/tanmaysheoran/monospace.email/commit/5d800fa))
 - Fix circular import in Gmail MCP startup path ([d4608c9](https://github.com/tanmaysheoran/monospace.email/commit/d4608c9))
@@ -86,7 +87,6 @@ A local SQLite cache with full-text search, and new mail pushed over IMAP IDLE.
 - Sync Drafts and Sent safely after scheduled delivery ([1ec0942](https://github.com/tanmaysheoran/monospace.email/commit/1ec0942))
 - Add email and draft scheduling (TUI, CLI, MCP) ([4e7783d](https://github.com/tanmaysheoran/monospace.email/commit/4e7783d))
 - Add Antigravity CLI (agy) support to monospace mcp install ([8eeba42](https://github.com/tanmaysheoran/monospace.email/commit/8eeba42))
-- Use a fresh Message-ID when replacing Gmail drafts ([2a5e12c](https://github.com/tanmaysheoran/monospace.email/commit/2a5e12c))
 
 [Full changelog](CHANGELOG.md) · [Releases](https://github.com/tanmaysheoran/monospace.email/releases)
 <!-- release-notes:end -->

@@ -6,6 +6,7 @@ only adds commits it hasn't seen. Releases: https://github.com/tanmaysheoran/mon
 
 ## Unreleased
 
+- Redesign the website with a playable copy of the client ([b6e305c](https://github.com/tanmaysheoran/monospace.email/commit/b6e305c))
 - Update repository links to tanmaysheoran/monospace.email ([1fc77c6](https://github.com/tanmaysheoran/monospace.email/commit/1fc77c6))
 - Refresh update check cache when installed revision changes ([5d800fa](https://github.com/tanmaysheoran/monospace.email/commit/5d800fa))
 - Fix circular import in Gmail MCP startup path ([d4608c9](https://github.com/tanmaysheoran/monospace.email/commit/d4608c9))

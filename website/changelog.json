@@ -6,6 +6,11 @@
       "date": null,
       "entries": [
         {
+          "text": "Redesign the website with a playable copy of the client",
+          "sha": "b6e305c",
+          "url": "https://github.com/tanmaysheoran/monospace.email/commit/b6e305c"
+        },
+        {
           "text": "Update repository links to tanmaysheoran/monospace.email",
           "sha": "1fc77c6",
           "url": "https://github.com/tanmaysheoran/monospace.email/commit/1fc77c6"
