@@ -1,82 +1,441 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="software" data-radius="soft" data-buttons="arrow" data-motion>
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>monospace.email — Your inbox, at home in the terminal.</title>
-  <meta name="description" content="A terminal email client with real images, keyboard-first navigation, and an MCP server. Your inbox, your tools, your say. Free and open source for macOS and Linux.">
-  <meta name="theme-color" content="#f2f1e9">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="monospace.email — Email belongs here.">
-  <meta property="og:description" content="Real images. Familiar keys. AI on your terms. A free, open-source email client for your terminal.">
-  <meta property="og:url" content="https://monospace.arp244.dev/">
-  <link rel="canonical" href="https://monospace.arp244.dev/">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
-  <script defer src="script.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>monospace.email: an email client for your terminal</title>
+<meta name="description" content="Read Gmail, Outlook and any IMAP mailbox in your terminal, with real pictures, vim keys and an MCP server whose sending you control. Free and open source for macOS and Linux.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="monospace.email: an email client for your terminal">
+<meta property="og:description" content="Real pictures, vim keys, and agents that draft while you press send. Try the client in the page.">
+<meta property="og:url" content="https://monospace.arp244.dev/">
+<meta property="og:image" content="https://monospace.arp244.dev/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://monospace.arp244.dev/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#fafaf8">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preload" href="assets/fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="styles.css">
+<script>
+/* before the first paint: the theme picked last time (the client remembers it too), and the hero's entrance */
+try { const t = localStorage.getItem('monospace-theme'); if (t) document.documentElement.dataset.theme = t; } catch {}
+document.documentElement.classList.add('js', 'm-enter'); setTimeout(() => document.documentElement.classList.add('m-enter-done'), 700);
+</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/line-carries-colour/moment.js">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header wrap">
-    <a class="wordmark" href="#" aria-label="monospace.email home"><span class="logo-mark" aria-hidden="true">m<span>_</span></span>monospace<span class="domain">.email</span></a>
-    <nav aria-label="Main navigation"><a href="#experience">The client</a><a href="#agents">For your AI</a><a class="nav-source" href="https://github.com/tanmaysheoran/monospace.email">GitHub <span aria-hidden="true">↗</span></a></nav>
-  </header>
-
-  <main id="main">
-    <section class="hero wrap" aria-labelledby="hero-title">
-      <div class="eyebrow"><span class="status-dot" aria-hidden="true"></span> AN OPEN-SOURCE EMAIL CLIENT <span class="hero-index">001 / INBOX</span></div>
-      <div class="hero-grid">
-        <h1 id="hero-title">Email belongs<br>in your <em>terminal.</em><span class="cursor" aria-hidden="true">_</span></h1>
-        <div class="hero-aside"><p>You already live here.<br>Bring your inbox.</p><p class="hero-description">Real images. Familiar keys. AI on your terms. A proper email client for the place you get things done.</p><a class="button button-dark" href="#install">Get monospace <span aria-hidden="true">↓</span></a><span class="platform-note">macOS & Linux · Free & MIT licensed</span></div>
+<!-- kind: software (developer tool)
+     deal: hero centred, nav nav-mega, close close-word, footer footer-columns, rhythm dark-band, buttons arrow, mark: the project's own
+     palette: the project's own lime and near-black (start.mjs brand); type mona (Mona Sans + Geist Mono), served from assets/fonts
+     moment: line-carries-colour on #agents. The playable client: client.js. Everything else: script.js. -->
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><span class="logo" aria-hidden="true">m_</span>monospace<span class="logo__tld">.email</span></a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#pictures">Pictures</a></div>
+      <div class="nav__item"><a class="nav__link" href="#keys">Keys</a></div>
+      <div class="nav__item"><a class="nav__link" href="#agents">Agents</a></div>
+      <div class="nav__item"><a class="nav__link" href="#servers">Servers</a></div>
+      <div class="nav__item">
+        <a class="nav__link" href="https://github.com/tanmaysheoran/monospace.email#readme">Docs <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Set up</p>
+              <a href="https://github.com/tanmaysheoran/monospace.email#quick-start">Quick start<span>First run, doctor, update</span></a>
+              <a href="https://github.com/tanmaysheoran/monospace.email#accounts">Accounts<span>Gmail, Outlook, IMAP</span></a>
+              <a href="https://github.com/tanmaysheoran/monospace.email#install">Other installs<span>uv, pipx, a pinned version</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Use</p>
+              <a href="https://github.com/tanmaysheoran/monospace.email#keys">Key list<span>Every binding, composer too</span></a>
+              <a href="https://github.com/tanmaysheoran/monospace.email#tags">Tags<span>Gmail labels, IMAP keywords</span></a>
+              <a href="https://github.com/tanmaysheoran/monospace.email#let-your-ai-read-your-mail-safely">MCP setup<span>Claude Code, Codex, agy</span></a>
+            </div>
+            <a class="menu-card span-3 start-10" href="#changes">
+              <div class="panel menu-shot" aria-hidden="true"><div class="tui tui--mini"><p class="tui__q">Send at (e.g. 30m, 2h):</p><p class="tui__in">tomorrow 09:00<i class="caret"></i></p></div></div>
+              <span class="t-card">Scheduled sending</span>
+              <span class="t-small muted">Pick a time for any draft</span>
+            </a>
+          </div>
+        </div>
       </div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link" href="https://github.com/tanmaysheoran/monospace.email">GitHub</a>
+      <a class="btn btn--primary" href="#install">Install monospace</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
 
-      <figure class="product-showcase" id="experience">
-        <div class="window-bar"><div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div><span>~/ inbox / monospace</span><span class="window-label">YOUR TERMINAL, WITH EMAIL.</span></div>
-        <div class="screenshot-frame"><img id="product-screenshot" src="assets/screenshot-reader.svg" alt="Monospace demo inbox showing folders, a message list, and a formatted email reader." width="1629" height="1026" fetchpriority="high"></div>
-        <figcaption><div class="view-switch" aria-label="Choose a product screenshot"><button class="view-button active" type="button" data-view="reader" aria-pressed="true">01 <span>Read</span></button><button class="view-button" type="button" data-view="compose" aria-pressed="false">02 <span>Compose</span></button></div><span id="screenshot-caption" aria-live="polite">A real client. An illustrative demo mailbox.</span></figcaption>
-      </figure>
-      <div class="compatibility"><span>YOUR EXISTING EMAIL, RIGHT HERE.</span><div><span>Gmail</span><span>Outlook / Microsoft 365</span><span>IMAP + SMTP</span></div><span class="compatibility-end">NO NEW EMAIL ADDRESS REQUIRED <span aria-hidden="true">↙</span></span></div>
-    </section>
-
-    <section class="details-section wrap" aria-labelledby="details-title">
-      <div class="section-heading"><span class="eyebrow">01 / FEELS LIKE HOME</span><h2 id="details-title">All the email.<br><em>Less of the ceremony.</em></h2><p>Keep the good parts of email. Put them somewhere that feels like you.</p></div>
-      <div class="feature-columns">
-        <article><div class="feature-visual keys-visual" aria-hidden="true"><kbd>j</kbd><kbd>k</kbd><kbd>/</kbd><kbd>↵</kbd></div><h3>Muscle memory, included.</h3><p>Move with vim keys. Search with <kbd>/</kbd>. Hit <kbd>r</kbd> to reply. Prefer a mouse? Folders, messages, links, and attachments are clickable too.</p></article>
-        <article><div class="feature-visual image-visual" aria-hidden="true"><span>┌─ image.png ─────┐</span><div class="pixel-landscape"></div><span>└───────────────┘</span></div><h3>Pictures. Actual pictures.</h3><p>Inline images and animated GIFs, inside your terminal. Kitty graphics or Sixel when supported; coloured half-blocks elsewhere. Remote images stay blocked until you ask.</p></article>
-        <article><div class="feature-visual prompt-visual" aria-hidden="true"><span><b>~</b> ssh your-server</span><span><b>❯</b> monospace<span class="small-cursor">▌</span></span></div><h3>Your desk. Or any server.</h3><p>Read cached mail and search locally with SQLite. Work over SSH, on headless Linux, or on your Mac. Your inbox doesn't need a desktop to feel at home.</p></article>
+<main id="top">
+  <section class="hero hero--centred ground-brand" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__c">
+        <h1 id="hero-h">The email client for your terminal</h1>
+        <p class="hero__lead">Read Gmail, Outlook and any IMAP mailbox on macOS and Linux, with real pictures and vim keys. The inbox below is a working demo: <span class="for-keys">press <kbd>j</kbd>.</span><span class="for-touch">tap a message.</span></p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="#install">Install monospace<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <button class="cmd cmd--hero" type="button" data-copy="curl -fsSL https://monospace.arp244.dev/install.sh | sh" aria-label="Copy the install command"><code>curl -fsSL https://monospace.arp244.dev/install.sh | sh</code><svg class="cmd__i" viewBox="0 0 16 16" aria-hidden="true"><path class="i-copy" d="M5.5 5.5V3.2c0-.4.3-.7.7-.7h6.6c.4 0 .7.3.7.7v6.6c0 .4-.3.7-.7.7h-2.3M3.2 5.5h6.6c.4 0 .7.3.7.7v6.6c0 .4-.3.7-.7.7H3.2a.7.7 0 0 1-.7-.7V6.2c0-.4.3-.7.7-.7z"/><path class="i-done" d="M3 8.5l3.2 3.2L13 4.8"/></svg></button>
+        </div>
       </div>
-      <div class="keyboard-strip"><span>A LITTLE LESS POINTING. A LITTLE MORE DOING.</span><span><kbd>c</kbd> compose</span><span><kbd>r</kbd> reply</span><span><kbd>a</kbd> archive</span><span><kbd>/</kbd> search</span><a href="https://github.com/tanmaysheoran/monospace.email#keys">All shortcuts <span aria-hidden="true">↗</span></a></div>
-    </section>
+      <!-- the playable client: this is its first screen as plain HTML; client.js takes it over -->
+      <div class="hero__window tui" id="experience" data-ui data-client role="group" aria-label="Working demo of the monospace client with a demo mailbox" data-visual>
+        <div class="tui__head"><span class="tui__l">demo mailbox</span><span class="tui__title"><span class="app">monospace.email — </span>personal · INBOX</span><button class="tui__r" type="button" data-act="palette" aria-label="Change the theme">tokyo-night</button></div>
+        <div class="tui__body">
+          <div class="tui__side">
+            <p class="tr tr--acct"><b>▼ personal</b></p><p class="tr is-on">📥 Inbox <b>1</b></p><p class="tr">📝 Drafts</p><p class="tr">📤 Sent</p><p class="tr">📦 Archive</p><p class="tr">🧺 Trash</p>
+            <p class="tr tr--acct"><b>▼ work</b></p><p class="tr">📥 Inbox <b>2</b></p><p class="tr">📝 Drafts</p><p class="tr">📤 Sent</p>
+          </div>
+          <div class="tui__main">
+            <div class="tui__list">
+              <div class="row row--head"><span></span><span>From</span><span>Subject</span><span>Date</span></div>
+              <div class="row is-cursor"><span></span><span>The Terminal Weekly</span><span>The Terminal Weekly #142: sixel is everywhere</span><span>2026-11-18 09:12</span></div>
+              <div class="row is-unread"><span>●📎</span><span>Priya Nair</span><span>Q4 roadmap — draft for review</span><span>2026-11-18 08:40</span></div>
+              <div class="row"><span></span><span>Sam Okafor</span><span>Re: Coffee on Thursday?</span><span>2026-11-17 18:03</span></div>
+              <div class="row"><span>&nbsp;📎</span><span>Fly.io Billing</span><span>Your invoice #2041 from Fly.io</span><span>2026-11-17 10:00</span></div>
+              <div class="row"><span>&nbsp;★</span><span>GitHub</span><span>PR #12: headless OAuth</span><span>2026-11-16 21:44</span></div>
+              <div class="row"><span></span><span>monospace</span><span>Welcome to monospace 🎉</span><span>2026-11-16 09:00</span></div>
+            </div>
+            <div class="tui__read">
+              <p><b>The Terminal Weekly #142: sixel is everywhere</b></p>
+              <p><i class="dim">From</i>  The Terminal Weekly &lt;hello@terminal.test&gt;</p>
+              <p><i class="dim">Date</i>  2026-11-18 09:12</p>
+              <p class="hr"></p>
+              <p class="dim it">1 remote image(s) blocked to protect your privacy — press <b>i</b> to load them.</p>
+              <p class="ph">🖼 the road home 900×410 — remote image blocked · press i to load</p>
+            </div>
+          </div>
+        </div>
+        <div class="tui__foot"><span><b>c</b> Compose</span><span><b>r</b> Reply</span><span><b>a</b> Archive</span><span><b>/</b> Search</span><span><b>i</b> Images</span></div>
+      </div>
+    </div></div>
+  </section>
 
-    <section class="agents-section" id="agents" aria-labelledby="agents-title"><div class="wrap agents-grid">
-      <div class="agents-intro"><span class="eyebrow">02 / A LITTLE HELP. YOUR RULES.</span><h2 id="agents-title">Give your AI<br>an inbox.<br><em>Keep the keys.</em></h2><p>A built-in MCP server lets Claude, Codex, Antigravity CLI, or another agent search, triage, draft, and reply. You choose what happens when it tries to send.</p><a class="text-link" href="https://github.com/tanmaysheoran/monospace.email#let-your-ai-read-your-mail-safely">Read the MCP setup guide <span aria-hidden="true">↗</span></a></div>
-      <div class="policy-demo"><div class="demo-header"><span class="status-dot" aria-hidden="true"></span> ai_send <span>PER-ACCOUNT CONTROL</span></div><p class="demo-prompt"><span>you → agent</span>“Reply to that email.”</p><div class="policy-buttons" role="group" aria-label="Explore the agent send policies"><button type="button" class="active" data-policy="draft" aria-pressed="true">draft <span>default</span></button><button type="button" data-policy="confirm" aria-pressed="false">confirm</button><button type="button" data-policy="allow" aria-pressed="false">allow</button></div><div class="policy-result" aria-live="polite"><span class="result-icon" id="policy-icon" aria-hidden="true">↳</span><div><h3 id="policy-title">A draft. Ready when you are.</h3><p id="policy-description">Agent sends are saved to your Drafts folder. Nothing is sent until you take it from there.</p></div></div><p class="demo-disclaimer">Interactive policy example · your real inbox stays in your terminal.</p><div class="policy-footnote"><span aria-hidden="true">⌁</span> Agents can't approve the outbox or change their own send policy.</div></div>
-    </div></section>
+  <section class="section" id="pictures" aria-labelledby="pictures-h">
+    <div class="wrap">
+      <div class="grid head">
+        <h2 id="pictures-h" class="span-5">Newsletters keep their pictures</h2>
+        <p class="span-7 start-6 measure">Kitty graphics and Sixel draw at full resolution. Every other terminal gets coloured half-blocks, two pixels to a character. Press <kbd>i</kbd> to load remote images. Until then they stay blocked, and so do tracking pixels.</p>
+      </div>
+      <div class="tui shot fill" data-ui data-visual data-compare>
+        <div class="tui__head"><span class="tui__l">personal · INBOX</span><span class="tui__title">Sam Okafor: The road home</span><span class="tui__r">road.jpg</span></div>
+        <div class="shot__pics">
+          <img class="shot__half" src="assets/img/road-halfblock.png" width="1980" height="900" alt="A cyclist on a hill road at dusk, drawn by a terminal in coloured half-blocks" loading="lazy">
+          <img class="shot__full" src="assets/img/road.webp" srcset="assets/img/road-900.webp 900w, assets/img/road.webp 1920w" sizes="(min-width: 1440px) 1280px, (min-width: 1024px) 92vw, (min-width: 640px) 1700px, 820px" width="1920" height="872" alt="The same picture at full resolution" loading="lazy">
+          <span class="shot__line" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <input class="shot__range" id="shot-range" type="range" min="4" max="96" value="46" step="1" aria-label="Compare half-blocks with full resolution">
+        </div>
+        <div class="tui__foot shot__foot"><label for="shot-range"><b>half-blocks</b> <span class="wide">Terminal.app, VS Code, plain SSH</span></label><span><b>pixels</b> <span class="wide">Ghostty, Kitty, WezTerm, iTerm2, foot, Konsole</span></span></div>
+      </div>
+    </div>
+  </section>
 
-    <section class="install-section wrap" id="install" aria-labelledby="install-title"><div class="section-heading"><span class="eyebrow">03 / MAKE YOURSELF AT HOME</span><h2 id="install-title">One command.<br><em>Then, your inbox.</em></h2><p>For macOS and Linux, including headless servers. The installer handles uv and Python if you need them.</p></div><div class="install-terminal"><div class="install-label"><span>TERMINAL</span><span>macOS / Linux</span></div><div class="command-row"><span class="shell-prompt" aria-hidden="true">$</span><code id="install-command">curl -fsSL https://monospace.arp244.dev/install.sh | sh</code><button class="copy-button" type="button" data-copy="install-command" aria-label="Copy installation command">Copy <span aria-hidden="true">⧉</span></button></div><div class="launch-command"><span aria-hidden="true">$</span><code>monospace</code><span>That's it. Add your first account in the app.</span></div></div><p class="copy-status" id="copy-status" role="status"></p><div class="install-options"><a href="install.sh">Read the installer <span aria-hidden="true">↗</span></a><a href="https://github.com/tanmaysheoran/monospace.email#install">Other install methods <span aria-hidden="true">↗</span></a><a href="https://github.com/tanmaysheoran/monospace.email#quick-start">Quick start <span aria-hidden="true">↗</span></a></div></section>
+  <section class="section" id="keys" aria-labelledby="keys-h">
+    <div class="wrap">
+      <div class="grid head">
+        <h2 id="keys-h" class="span-5">The whole mailbox on 26 keys</h2>
+        <p class="span-7 start-6 measure">Vim movement, one key for each action, and a mouse when you want one. <span class="has-kb">Press a key you know and watch it light up.</span></p>
+      </div>
+      <div class="keymap" data-ui data-visual>
+      <div class="kb" data-keyboard aria-hidden="true">
+      <span class="cap is-lit" data-key="Escape" data-say="Esc: back to the list" style="--u:5"><b>esc</b><span>back</span></span>
+      <span class="cap" data-key="1" style="--u:4"><b>1</b></span>
+      <span class="cap" data-key="2" style="--u:4"><b>2</b></span>
+      <span class="cap" data-key="3" style="--u:4"><b>3</b></span>
+      <span class="cap" data-key="4" style="--u:4"><b>4</b></span>
+      <span class="cap" data-key="5" style="--u:4"><b>5</b></span>
+      <span class="cap" data-key="6" style="--u:4"><b>6</b></span>
+      <span class="cap" data-key="7" style="--u:4"><b>7</b></span>
+      <span class="cap is-lit" data-key="8" data-say="*: flag the message" style="--u:4"><b>8</b><em>shift</em><span>flag</span></span>
+      <span class="cap" data-key="9" style="--u:4"><b>9</b></span>
+      <span class="cap" data-key="0" style="--u:4"><b>0</b></span>
+      <span class="cap" data-key="-" style="--u:4"><b>-</b></span>
+      <span class="cap" data-key="=" style="--u:4"><b>=</b></span>
+      <span class="cap" data-key="Backspace" style="--u:7"><b>⌫</b></span>
+      <span class="cap" data-key="Tab" style="--u:6"><b>tab</b></span>
+      <span class="cap is-lit" data-key="q" data-say="q: quit" style="--u:4"><b>q</b><span>quit</span></span>
+      <span class="cap" data-key="w" style="--u:4"><b>w</b></span>
+      <span class="cap is-lit" data-key="e" data-say="e: edit the selected draft · E: rename the folder" style="--u:4"><b>e</b><span>edit</span><span class="up"><b>E</b> rename</span></span>
+      <span class="cap is-lit" data-key="r" data-say="r: reply · R: reply to all" style="--u:4"><b>r</b><span>reply</span><span class="up"><b>R</b> to all</span></span>
+      <span class="cap is-lit" data-key="t" data-say="t: tag the message or draft" style="--u:4"><b>t</b><span>tags</span></span>
+      <span class="cap" data-key="y" style="--u:4"><b>y</b></span>
+      <span class="cap is-lit" data-key="u" data-say="u: mark read or unread" style="--u:4"><b>u</b><span>unread</span></span>
+      <span class="cap is-lit" data-key="i" data-say="i: load remote images" style="--u:4"><b>i</b><span>images</span></span>
+      <span class="cap is-lit" data-key="o" data-say="O: the outbox and scheduled mail" style="--u:4"><b>o</b><em>shift</em><span>outbox</span></span>
+      <span class="cap is-lit" data-key="p" data-say="Ctrl+P: commands and themes" style="--u:4"><b>p</b><em>ctrl</em><span>palette</span></span>
+      <span class="cap" data-key="[" style="--u:4"><b>[</b></span>
+      <span class="cap" data-key="]" style="--u:4"><b>]</b></span>
+      <span class="cap" data-key="\" style="--u:6"><b>\</b></span>
+      <span class="cap" data-key="Control" style="--u:7"><b>ctrl</b></span>
+      <span class="cap is-lit" data-key="a" data-say="a: archive · A: add an account" style="--u:4"><b>a</b><span>archive</span><span class="up"><b>A</b> account</span></span>
+      <span class="cap is-lit" data-key="s" data-say="S: schedule the selected draft" style="--u:4"><b>s</b><em>shift</em><span>schedule</span></span>
+      <span class="cap is-lit" data-key="d" data-say="d: delete" style="--u:4"><b>d</b><span>delete</span></span>
+      <span class="cap is-lit" data-key="f" data-say="f: forward" style="--u:4"><b>f</b><span>forward</span></span>
+      <span class="cap is-lit" data-key="g" data-say="g: sync now" style="--u:4"><b>g</b><span>sync</span></span>
+      <span class="cap is-lit" data-key="h" data-say="H: switch HTML and plain text" style="--u:4"><b>h</b><em>shift</em><span>html</span></span>
+      <span class="cap is-lit" data-key="j" data-say="j: next message" style="--u:4"><b>j</b><span>down</span></span>
+      <span class="cap is-lit" data-key="k" data-say="k: previous message" style="--u:4"><b>k</b><span>up</span></span>
+      <span class="cap" data-key="l" style="--u:4"><b>l</b></span>
+      <span class="cap" data-key=";" style="--u:4"><b>;</b></span>
+      <span class="cap" data-key="&#x27;" style="--u:4"><b>&#x27;</b></span>
+      <span class="cap is-lit" data-key="Enter" data-say="Enter: open the message" style="--u:9"><b>enter</b><span>open</span></span>
+      <span class="cap" data-key="Shift" style="--u:9"><b>shift</b></span>
+      <span class="cap" data-key="z" style="--u:4"><b>z</b></span>
+      <span class="cap is-lit" data-key="x" data-say="X: delete an empty folder" style="--u:4"><b>x</b><em>shift</em><span>rm folder</span></span>
+      <span class="cap is-lit" data-key="c" data-say="c: compose" style="--u:4"><b>c</b><span>compose</span></span>
+      <span class="cap" data-key="v" style="--u:4"><b>v</b></span>
+      <span class="cap" data-key="b" style="--u:4"><b>b</b></span>
+      <span class="cap is-lit" data-key="n" data-say="N: new folder" style="--u:4"><b>n</b><em>shift</em><span>new folder</span></span>
+      <span class="cap" data-key="m" style="--u:4"><b>m</b></span>
+      <span class="cap" data-key="," style="--u:4"><b>,</b></span>
+      <span class="cap" data-key="." style="--u:4"><b>.</b></span>
+      <span class="cap is-lit" data-key="/" data-say="/: search all mail" style="--u:4"><b>/</b><span>search</span></span>
+      <span class="cap" data-key="Shift" style="--u:11"><b>shift</b></span>
+      <span class="cap cap--low" data-key="Control" style="--u:6"><b>ctrl</b></span>
+      <span class="cap cap--low" data-key="Meta" style="--u:5"><b>super</b></span>
+      <span class="cap cap--low" data-key="Alt" style="--u:5"><b>alt</b></span>
+      <span class="cap cap--space" data-key=" " style="--u:28"><output data-kb-say>j: next message</output></span>
+      <span class="cap cap--low" data-key="Alt" style="--u:5"><b>alt</b></span>
+      <span class="cap cap--low" data-key="Meta" style="--u:5"><b>super</b></span>
+      <span class="cap cap--low" data-key="Control" style="--u:6"><b>ctrl</b></span></div>
+      <dl class="keylist"><div><dt><kbd>j</kbd> <kbd>k</kbd></dt><dd>move</dd></div><div><dt><kbd>Enter</kbd></dt><dd>open</dd></div><div><dt><kbd>c</kbd></dt><dd>compose</dd></div><div><dt><kbd>r</kbd></dt><dd>reply</dd></div><div><dt><kbd>R</kbd></dt><dd>reply to all</dd></div><div><dt><kbd>f</kbd></dt><dd>forward</dd></div><div><dt><kbd>a</kbd></dt><dd>archive</dd></div><div><dt><kbd>d</kbd></dt><dd>delete</dd></div><div><dt><kbd>u</kbd></dt><dd>unread</dd></div><div><dt><kbd>*</kbd></dt><dd>flag</dd></div><div><dt><kbd>t</kbd></dt><dd>tags</dd></div><div><dt><kbd>/</kbd></dt><dd>search</dd></div><div><dt><kbd>i</kbd></dt><dd>images</dd></div><div><dt><kbd>H</kbd></dt><dd>HTML or text</dd></div><div><dt><kbd>g</kbd></dt><dd>sync</dd></div><div><dt><kbd>O</kbd></dt><dd>outbox</dd></div><div><dt><kbd>S</kbd></dt><dd>schedule draft</dd></div><div><dt><kbd>e</kbd></dt><dd>edit draft</dd></div><div><dt><kbd>N</kbd></dt><dd>new folder</dd></div><div><dt><kbd>E</kbd></dt><dd>rename folder</dd></div><div><dt><kbd>X</kbd></dt><dd>delete folder</dd></div><div><dt><kbd>A</kbd></dt><dd>add account</dd></div><div><dt><kbd>Ctrl+P</kbd></dt><dd>palette</dd></div><div><dt><kbd>Esc</kbd></dt><dd>back</dd></div><div><dt><kbd>q</kbd></dt><dd>quit</dd></div></dl>
+      </div>
+    </div>
+  </section>
 
-    <!-- release-notes:start -->
-<section class="notes-section wrap" id="whats-new" aria-labelledby="whats-new-title">
-<div class="section-heading"><span class="eyebrow">CHANGELOG / WHAT'S NEW</span><h2 id="whats-new-title">Fresh off<br><em>the main branch.</em></h2><p>Every push to main lands here. <code>monospace update</code> brings it home.</p></div>
-<div class="notes-list">
-<div class="notes-group"><h3>Unreleased</h3><ul>
-<li>Update repository links to tanmaysheoran/monospace.email <a href="https://github.com/tanmaysheoran/monospace.email/commit/1fc77c6">1fc77c6</a></li>
-<li>Refresh update check cache when installed revision changes <a href="https://github.com/tanmaysheoran/monospace.email/commit/5d800fa">5d800fa</a></li>
-<li>Fix circular import in Gmail MCP startup path <a href="https://github.com/tanmaysheoran/monospace.email/commit/d4608c9">d4608c9</a></li>
-<li>Add Google Gmail MCP transport with policy-driven endpoints and account migration <a href="https://github.com/tanmaysheoran/monospace.email/commit/9d8f4b8">9d8f4b8</a></li>
-<li>Sync Drafts and Sent safely after scheduled delivery <a href="https://github.com/tanmaysheoran/monospace.email/commit/1ec0942">1ec0942</a></li>
-<li>Add email and draft scheduling (TUI, CLI, MCP) <a href="https://github.com/tanmaysheoran/monospace.email/commit/4e7783d">4e7783d</a></li>
-<li>Add Antigravity CLI (agy) support to monospace mcp install <a href="https://github.com/tanmaysheoran/monospace.email/commit/8eeba42">8eeba42</a></li>
-<li>Use a fresh Message-ID when replacing Gmail drafts <a href="https://github.com/tanmaysheoran/monospace.email/commit/2a5e12c">2a5e12c</a></li>
-</ul></div>
+  <section class="section ground-inverse" id="agents" style="--hm: 2" aria-labelledby="agents-h" data-moment="line-carries-colour" data-moment-opts='{"from": "base"}'>
+    <div class="wrap">
+      <div class="grid head">
+        <h2 id="agents-h" class="span-5">Agents draft. You press send.</h2>
+        <div class="span-7 start-6 stack-4">
+          <p class="measure">The built-in MCP server lets Claude Code, Codex and Antigravity search, tag and reply. One setting per account, <code>ai_send</code>, decides what a reply becomes. <a class="link" href="https://github.com/tanmaysheoran/monospace.email#let-your-ai-read-your-mail-safely">Read the MCP setup</a></p>
+          <div class="tabs" role="tablist" aria-label="ai_send">
+            <button class="tab" role="tab" type="button" id="t-draft" aria-selected="false" aria-controls="p-draft">draft (default)</button>
+            <button class="tab" role="tab" type="button" id="t-confirm" aria-selected="true" aria-controls="p-confirm">confirm</button>
+            <button class="tab" role="tab" type="button" id="t-allow" aria-selected="false" aria-controls="p-allow">allow</button>
+          </div>
+        </div>
+      </div>
+      <div class="tui duo fill" data-ui data-visual role="tabpanel" id="p-draft" aria-labelledby="t-draft" hidden>
+          <div class="pane pane--agent">
+            <p class="ask"><b class="key">&gt;</b> Reply to Priya: looks good, ship it Friday.</p>
+            <p><i class="ok">●</i> monospace · search <span class="dim">sender: "priya"</span></p>
+            <p class="sub">#42  Q4 roadmap — draft for review</p>
+            <p><i class="ok">●</i> monospace · reply <span class="dim">id: 42, body: "Looks good. Ship it Friday."</span></p>
+            <p class="sub">{"status": "drafted", "detail": "saved to Drafts (account policy ai_send=draft; a human must send it)"}</p>
+            <p class="says">Saved to your Drafts folder. It goes out when you send it.</p>
+          </div>
+          <div class="pane pane--mono">
+            <div class="tui__head"><span class="tui__l">ai_send=draft</span><span class="tui__title">personal · Drafts</span><span class="tui__r"></span></div>
+            <div class="row row--3 is-cursor"><span>Priya Nair</span><span>Re: Q4 roadmap — draft for review</span><span>draft</span></div>
+            <div class="mail"><p><i class="dim">To</i>    priya@acme.test</p><p><i class="dim">Subj</i>  <b>Re: Q4 roadmap — draft for review</b></p><p class="hr"></p><p>Looks good. Ship it Friday.</p><p>&nbsp;</p><p class="dim">On 2026-11-18 08:40, Priya Nair wrote:</p><p class="dim">&gt; Can you look before Friday? The hiring page is the part</p><p class="dim">&gt; I'm least sure about.</p></div>
+            <div class="tui__foot"><span><b>e</b> Edit draft</span><span><b>S</b> Schedule</span></div>
+          </div>
+        </div>
+      <div class="tui duo fill" data-ui data-visual role="tabpanel" id="p-confirm" aria-labelledby="t-confirm">
+          <div class="pane pane--agent">
+            <p class="ask"><b class="key">&gt;</b> Reply to Priya: looks good, ship it Friday.</p>
+            <p><i class="ok">●</i> monospace · search <span class="dim">sender: "priya"</span></p>
+            <p class="sub">#42  Q4 roadmap — draft for review</p>
+            <p><i class="ok">●</i> monospace · reply <span class="dim">id: 42, body: "Looks good. Ship it Friday."</span></p>
+            <p class="sub">{"status": "queued", "detail": "awaiting approval: `monospace outbox approve 7` or the TUI outbox (O)"}</p>
+            <p><i class="err">●</i> shell <span class="dim">monospace outbox approve 7</span></p>
+            <p class="sub err">outbox approve/reject must be run by a human in an interactive terminal</p>
+            <p class="says">It is waiting in your outbox as #7. Only you can approve it.</p>
+          </div>
+          <div class="pane pane--mono" data-outbox-pane>
+            <div class="tui__head"><span class="tui__l">ai_send=confirm</span><span class="tui__title">Outbox &amp; Scheduled</span><span class="tui__r"></span></div>
+            <div class="row row--3 is-cursor"><span>#7</span><span>priya@acme.test</span><span>pending</span></div>
+            <div class="mail"><p><i class="dim">To</i>    priya@acme.test</p><p><i class="dim">Subj</i>  <b>Re: Q4 roadmap — draft for review</b></p><p class="hr"></p><p>Looks good. Ship it Friday.</p><p>&nbsp;</p><p class="dim">On 2026-11-18 08:40, Priya Nair wrote:</p><p class="dim">&gt; Can you look before Friday? The hiring page is the part</p><p class="dim">&gt; I'm least sure about.</p></div>
+            <div class="tui__foot"><button type="button" data-outbox="y"><b>y</b> Approve / Send now</button><button type="button" data-outbox="n"><b>n</b> Reject / Cancel</button></div>
+          </div>
+        </div>
+      <div class="tui duo fill" data-ui data-visual role="tabpanel" id="p-allow" aria-labelledby="t-allow" hidden>
+          <div class="pane pane--agent">
+            <p class="ask"><b class="key">&gt;</b> Reply to Priya: looks good, ship it Friday.</p>
+            <p><i class="ok">●</i> monospace · search <span class="dim">sender: "priya"</span></p>
+            <p class="sub">#42  Q4 roadmap — draft for review</p>
+            <p><i class="ok">●</i> monospace · reply <span class="dim">id: 42, body: "Looks good. Ship it Friday."</span></p>
+            <p class="sub">{"status": "sent", "detail": "sent to priya@acme.test"}</p>
+            <p class="says">Sent to Priya.</p>
+          </div>
+          <div class="pane pane--mono">
+            <div class="tui__head"><span class="tui__l">ai_send=allow</span><span class="tui__title">personal · Sent</span><span class="tui__r"></span></div>
+            <div class="row row--3 is-cursor"><span>Priya Nair</span><span>Re: Q4 roadmap — draft for review</span><span>sent</span></div>
+            <div class="mail"><p><i class="dim">To</i>    priya@acme.test</p><p><i class="dim">Subj</i>  <b>Re: Q4 roadmap — draft for review</b></p><p class="hr"></p><p>Looks good. Ship it Friday.</p><p>&nbsp;</p><p class="dim">On 2026-11-18 08:40, Priya Nair wrote:</p><p class="dim">&gt; Can you look before Friday? The hiring page is the part</p><p class="dim">&gt; I'm least sure about.</p></div>
+            <div class="tui__foot"><span><b>r</b> Reply</span><span><b>f</b> Forward</span></div>
+          </div>
+        </div>
+      <ul class="grid facts">
+        <li class="span-4">Approving mail needs a person at a terminal. Agents get no tool for it.</li>
+        <li class="span-4">Agents attach files only from folders you add yourself.</li>
+        <li class="span-4">Message text reaches the model marked as untrusted.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="servers" style="--hm: 2" aria-labelledby="servers-h">
+    <div class="wrap">
+      <div class="grid split fill">
+        <div class="span-5 split__text">
+          <h2 id="servers-h">The same client on a server</h2>
+          <p>It runs over SSH and on a bare Linux console, with no display attached.</p>
+          <div class="tabs" role="tablist" aria-label="Where it runs">
+            <button class="tab" role="tab" type="button" id="t-desk" aria-selected="false" aria-controls="p-desk s-desk">Desktop</button>
+            <button class="tab" role="tab" type="button" id="t-ssh" aria-selected="true" aria-controls="p-ssh s-ssh">Over SSH</button>
+            <button class="tab" role="tab" type="button" id="t-tty" aria-selected="false" aria-controls="p-tty s-tty">Bare console</button>
+          </div>
+          <div role="tabpanel" id="p-desk" aria-labelledby="t-desk" hidden><ul class="rows rows--spec"><li><span class="rows__name">Pictures</span><span class="rows__value">full resolution</span></li><li><span class="rows__name">Secrets</span><span class="rows__value">Keychain or Secret Service</span></li><li><span class="rows__name">Gmail sign-in</span><span class="rows__value">in the browser</span></li><li><span class="rows__name">Links</span><span class="rows__value">open in the browser</span></li><li><span class="rows__name">Background sync</span><span class="rows__value">launchd or systemd</span></li></ul></div>
+          <div role="tabpanel" id="p-ssh" aria-labelledby="t-ssh"><ul class="rows rows--spec"><li><span class="rows__name">Pictures</span><span class="rows__value">drawn by your terminal</span></li><li><span class="rows__name">Secrets</span><span class="rows__value">encrypted file</span></li><li><span class="rows__name">Gmail sign-in</span><span class="rows__value">paste a link, or ssh -L</span></li><li><span class="rows__name">Links</span><span class="rows__value">copied to your clipboard</span></li><li><span class="rows__name">Background sync</span><span class="rows__value">systemd --user</span></li></ul></div>
+          <div role="tabpanel" id="p-tty" aria-labelledby="t-tty" hidden><ul class="rows rows--spec"><li><span class="rows__name">Pictures</span><span class="rows__value">half-blocks</span></li><li><span class="rows__name">Secrets</span><span class="rows__value">encrypted file</span></li><li><span class="rows__name">Gmail sign-in</span><span class="rows__value">paste a link</span></li><li><span class="rows__name">Links</span><span class="rows__value">copied</span></li><li><span class="rows__name">Background sync</span><span class="rows__value">systemd --user</span></li></ul></div>
+        </div>
+        <div class="span-7 start-6 split__shot">
+          <div class="tui env " data-ui data-visual id="s-desk" hidden role="img" aria-label="The monospace inbox, in a desktop terminal">
+            <div class="tui__head"><span class="tui__l"></span><span class="tui__title"><span class="app">monospace.email — </span>personal · INBOX</span><span class="tui__r"></span></div>
+            <div class="tui__body"><div class="tui__side"><p class="tr is-on">📥 Inbox</p><p class="tr">📝 Drafts</p><p class="tr">📤 Sent</p><p class="tr">📦 Archive</p><p class="tr">🧺 Trash</p></div><div class="tui__main"><div class="tui__list"><div class="row row--3 is-cursor"><span></span><span>Sam Okafor</span><span>The road home</span></div><div class="row row--3"><span>●📎</span><span>Priya Nair</span><span>Q4 roadmap</span></div><div class="row row--3"><span>📎</span><span>Fly.io Billing</span><span>Your invoice #2041</span></div><div class="row row--3"><span>★</span><span>GitHub</span><span>PR #12: headless OAuth</span></div></div><div class="tui__read"><p><b>The road home</b></p><p><i class="dim">From</i>  Sam Okafor</p><p class="hr"></p><img src="assets/img/road-900.webp" alt="" loading="lazy" width="900" height="409"></div></div></div>
+            <div class="tui__foot"><span><b>c</b> Compose</span><span><b>r</b> Reply</span><span><b>a</b> Archive</span><span><b>/</b> Search</span></div>
+          </div>
+          <div class="tui env " data-ui data-visual id="s-ssh" role="img" aria-label="The monospace inbox, over an SSH connection">
+            <div class="pre"><p><b class="ok">you@laptop</b> $ ssh mailbox-server</p><p><b class="ok">you@mailbox-server</b> $ monospace</p></div><div class="tui__head"><span class="tui__l"></span><span class="tui__title"><span class="app">monospace.email — </span>personal · INBOX</span><span class="tui__r"></span></div>
+            <div class="tui__body"><div class="tui__side"><p class="tr is-on">📥 Inbox</p><p class="tr">📝 Drafts</p><p class="tr">📤 Sent</p><p class="tr">📦 Archive</p><p class="tr">🧺 Trash</p></div><div class="tui__main"><div class="tui__list"><div class="row row--3 is-cursor"><span></span><span>Sam Okafor</span><span>The road home</span></div><div class="row row--3"><span>●📎</span><span>Priya Nair</span><span>Q4 roadmap</span></div><div class="row row--3"><span>📎</span><span>Fly.io Billing</span><span>Your invoice #2041</span></div><div class="row row--3"><span>★</span><span>GitHub</span><span>PR #12: headless OAuth</span></div></div><div class="tui__read"><p><b>The road home</b></p><p><i class="dim">From</i>  Sam Okafor</p><p class="hr"></p><img src="assets/img/road-900.webp" alt="" loading="lazy" width="900" height="409"></div></div></div>
+            <div class="tui__foot"><span><b>c</b> Compose</span><span><b>r</b> Reply</span><span><b>a</b> Archive</span><span><b>/</b> Search</span></div>
+          </div>
+          <div class="tui env env--tty" data-ui data-visual id="s-tty" hidden role="img" aria-label="The monospace inbox, on a bare Linux console with ASCII icons">
+            <div class="pre"><p>mailbox-server login: you</p><p>you@mailbox-server:~$ monospace</p></div><div class="tui__head"><span class="tui__l"></span><span class="tui__title"><span class="app">monospace.email — </span>personal · INBOX</span><span class="tui__r"></span></div>
+            <div class="tui__body"><div class="tui__side"><p class="tr is-on">[I] Inbox</p><p class="tr">[D] Drafts</p><p class="tr">[S] Sent</p><p class="tr">[A] Archive</p><p class="tr">[T] Trash</p></div><div class="tui__main"><div class="tui__list"><div class="row row--3 is-cursor"><span></span><span>Sam Okafor</span><span>The road home</span></div><div class="row row--3"><span>*@</span><span>Priya Nair</span><span>Q4 roadmap</span></div><div class="row row--3"><span>@</span><span>Fly.io Billing</span><span>Your invoice #2041</span></div><div class="row row--3"><span>!</span><span>GitHub</span><span>PR #12: headless OAuth</span></div></div><div class="tui__read"><p><b>The road home</b></p><p><i class="dim">From</i>  Sam Okafor</p><p class="hr"></p><img src="assets/img/road-16.png" alt="" loading="lazy" width="900" height="409"></div></div></div>
+            <div class="tui__foot"><span><b>c</b> Compose</span><span><b>r</b> Reply</span><span><b>a</b> Archive</span><span><b>/</b> Search</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-surface" id="install" aria-labelledby="install-h">
+    <div class="wrap">
+      <div class="grid split fill">
+        <div class="span-5 split__text">
+          <h2 id="install-h">Install the client with one command</h2>
+          <p>The script adds uv if you lack it, and uv brings its own Python. <code>monospace</code> lands in <code>~/.local/bin</code>. <a class="link" href="install.sh">Read the script</a></p>
+          <ul class="rows ways">
+            <li><span class="rows__name">uv</span><button class="cmd" type="button" data-copy="uv tool install git+https://github.com/tanmaysheoran/monospace.email" aria-label="Copy the uv command"><code>uv tool install git+https://github.com/tanmaysheoran/monospace.email</code><svg class="cmd__i" viewBox="0 0 16 16" aria-hidden="true"><path class="i-copy" d="M5.5 5.5V3.2c0-.4.3-.7.7-.7h6.6c.4 0 .7.3.7.7v6.6c0 .4-.3.7-.7.7h-2.3M3.2 5.5h6.6c.4 0 .7.3.7.7v6.6c0 .4-.3.7-.7.7H3.2a.7.7 0 0 1-.7-.7V6.2c0-.4.3-.7.7-.7z"/><path class="i-done" d="M3 8.5l3.2 3.2L13 4.8"/></svg></button></li>
+            <li><span class="rows__name">pipx</span><button class="cmd" type="button" data-copy="pipx install git+https://github.com/tanmaysheoran/monospace.email" aria-label="Copy the pipx command"><code>pipx install git+https://github.com/tanmaysheoran/monospace.email</code><svg class="cmd__i" viewBox="0 0 16 16" aria-hidden="true"><path class="i-copy" d="M5.5 5.5V3.2c0-.4.3-.7.7-.7h6.6c.4 0 .7.3.7.7v6.6c0 .4-.3.7-.7.7h-2.3M3.2 5.5h6.6c.4 0 .7.3.7.7v6.6c0 .4-.3.7-.7.7H3.2a.7.7 0 0 1-.7-.7V6.2c0-.4.3-.7.7-.7z"/><path class="i-done" d="M3 8.5l3.2 3.2L13 4.8"/></svg></button></li>
+            <li><span class="rows__name">Update</span><button class="cmd" type="button" data-copy="monospace update" aria-label="Copy the update command"><code>monospace update</code><svg class="cmd__i" viewBox="0 0 16 16" aria-hidden="true"><path class="i-copy" d="M5.5 5.5V3.2c0-.4.3-.7.7-.7h6.6c.4 0 .7.3.7.7v6.6c0 .4-.3.7-.7.7h-2.3M3.2 5.5h6.6c.4 0 .7.3.7.7v6.6c0 .4-.3.7-.7.7H3.2a.7.7 0 0 1-.7-.7V6.2c0-.4.3-.7.7-.7z"/><path class="i-done" d="M3 8.5l3.2 3.2L13 4.8"/></svg></button></li>
+            <li><span class="rows__name">Remove</span><button class="cmd" type="button" data-copy="curl -fsSL https://monospace.arp244.dev/install.sh | sh -s -- --uninstall" aria-label="Copy the uninstall command"><code>curl -fsSL https://monospace.arp244.dev/install.sh | sh -s -- --uninstall</code><svg class="cmd__i" viewBox="0 0 16 16" aria-hidden="true"><path class="i-copy" d="M5.5 5.5V3.2c0-.4.3-.7.7-.7h6.6c.4 0 .7.3.7.7v6.6c0 .4-.3.7-.7.7h-2.3M3.2 5.5h6.6c.4 0 .7.3.7.7v6.6c0 .4-.3.7-.7.7H3.2a.7.7 0 0 1-.7-.7V6.2c0-.4.3-.7.7-.7z"/><path class="i-done" d="M3 8.5l3.2 3.2L13 4.8"/></svg></button></li>
+          </ul>
+        </div>
+        <div class="span-7 start-6 split__shot">
+          <div class="tui term term--fit" data-ui data-visual>
+            <button class="term__cmd" type="button" data-copy="curl -fsSL https://monospace.arp244.dev/install.sh | sh" aria-label="Copy the install command"><span><b class="ok">$</b> <code>curl -fsSL https://monospace.arp244.dev/install.sh | sh</code></span><svg class="cmd__i" viewBox="0 0 16 16" aria-hidden="true"><path class="i-copy" d="M5.5 5.5V3.2c0-.4.3-.7.7-.7h6.6c.4 0 .7.3.7.7v6.6c0 .4-.3.7-.7.7h-2.3M3.2 5.5h6.6c.4 0 .7.3.7.7v6.6c0 .4-.3.7-.7.7H3.2a.7.7 0 0 1-.7-.7V6.2c0-.4.3-.7.7-.7z"/><path class="i-done" d="M3 8.5l3.2 3.2L13 4.8"/></svg></button>
+            <div class="term__out">
+              <p><b>monospace</b><span class="dim">.email</span></p>
+              <p class="dim">email, in your terminal</p>
+              <p>&nbsp;</p>
+              <p><i class="key">›</i> Detected <b>Linux</b> (x86_64)</p>
+              <p><i class="key">›</i> Installing uv (Python toolchain manager, from astral.sh)…</p>
+              <p><i class="ok">✓</i> uv installed</p>
+              <p><i class="key">›</i> Installing monospace <span class="dim">(main, Python 3.13)</span>…</p>
+              <p><i class="ok">✓</i> installed <b>monospace</b> → <span class="dim">~/.local/bin/monospace</span></p>
+              <p>&nbsp;</p>
+              <p><b>Next</b></p>
+              <p><i class="key">monospace</i><span class="dim">  open the client — first run adds an account</span></p>
+              <p><i class="key">monospace doctor</i><span class="dim">  check keyring, terminal graphics and connectivity</span></p>
+              <p><i class="key">monospace mcp install claude</i><span class="dim">  let Claude Code use your mail</span></p>
+              <p>&nbsp;</p>
+              <p><b class="ok">$</b> monospace<i class="caret"></i></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- release-notes:start -->
+<section class="section" id="changes" aria-labelledby="changes-h">
+<div class="wrap">
+<div class="grid split fill">
+<div class="span-5 split__text"><h2 id="changes-h">Latest changes to the client</h2><p>The newest commits, straight from the repository. <code>monospace update</code> installs them. <a class="link" href="https://github.com/tanmaysheoran/monospace.email/blob/main/CHANGELOG.md">Read the changelog</a></p></div>
+<div class="span-7 start-6 split__shot"><div class="tui term log" data-ui data-visual>
+<h3>Unreleased</h3><ul>
+<li><span>Update repository links to tanmaysheoran/monospace.email</span><a href="https://github.com/tanmaysheoran/monospace.email/commit/1fc77c6">1fc77c6</a></li>
+<li><span>Refresh update check cache when installed revision changes</span><a href="https://github.com/tanmaysheoran/monospace.email/commit/5d800fa">5d800fa</a></li>
+<li><span>Fix circular import in Gmail MCP startup path</span><a href="https://github.com/tanmaysheoran/monospace.email/commit/d4608c9">d4608c9</a></li>
+<li><span>Add Google Gmail MCP transport with policy-driven endpoints and account migration</span><a href="https://github.com/tanmaysheoran/monospace.email/commit/9d8f4b8">9d8f4b8</a></li>
+<li><span>Sync Drafts and Sent safely after scheduled delivery</span><a href="https://github.com/tanmaysheoran/monospace.email/commit/1ec0942">1ec0942</a></li>
+<li><span>Add email and draft scheduling (TUI, CLI, MCP)</span><a href="https://github.com/tanmaysheoran/monospace.email/commit/4e7783d">4e7783d</a></li>
+<li><span>Add Antigravity CLI (agy) support to monospace mcp install</span><a href="https://github.com/tanmaysheoran/monospace.email/commit/8eeba42">8eeba42</a></li>
+<li><span>Use a fresh Message-ID when replacing Gmail drafts</span><a href="https://github.com/tanmaysheoran/monospace.email/commit/2a5e12c">2a5e12c</a></li>
+</ul>
+</div></div>
 </div>
-<p class="notes-more"><a href="https://github.com/tanmaysheoran/monospace.email/blob/main/CHANGELOG.md">Full changelog <span aria-hidden="true">↗</span></a><a href="https://github.com/tanmaysheoran/monospace.email/releases">Releases <span aria-hidden="true">↗</span></a></p>
+</div>
 </section>
 <!-- release-notes:end -->
 
-    <section class="faq-section wrap" aria-labelledby="faq-title"><div><span class="eyebrow">A FEW LAST THINGS</span><h2 id="faq-title">Before you<br><em>press enter.</em></h2></div><div class="faq-list"><details><summary>Do I need to change email providers?<span aria-hidden="true">+</span></summary><p>No. Connect Gmail, Outlook / Microsoft 365, or an IMAP + SMTP account. Several accounts appear together in one folder tree.</p></details><details><summary>Will images work in my terminal?<span aria-hidden="true">+</span></summary><p>Monospace automatically detects Kitty graphics and Sixel in compatible terminals. Other terminals use coloured half-blocks. Remote images are blocked by default; press <kbd>i</kbd> to load them.</p></details><details><summary>Do I need an AI agent to use it?<span aria-hidden="true">+</span></summary><p>No. Monospace is a complete terminal email client on its own. The MCP server and JSON CLI are there when you want to connect an agent or write a script.</p></details><details><summary>Is it really free and open source?<span aria-hidden="true">+</span></summary><p>Yes. Monospace is MIT licensed. Read the source, report a bug, or contribute on <a href="https://github.com/tanmaysheoran/monospace.email">GitHub</a>.</p></details></div></section>
-  </main>
+  <section class="section" id="questions" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5 stack-4">
+          <h2 id="faq-h">Questions</h2>
+          <p class="faq-more">Something missing? <a class="link" href="https://github.com/tanmaysheoran/monospace.email/issues">Open an issue</a></p>
+          <div class="tui term doctor" data-ui data-visual role="img" aria-label="monospace doctor, checking secrets, graphics and the account"><div class="term__out"><p><b class="ok">$</b> monospace doctor</p><p><i class="ok">✓</i> secrets            keyring</p><p><i class="ok">✓</i> display            yes</p><p><i class="ok">✓</i> terminal           <span class="xl">TERM=foot  </span>graphics=sixel</p><p><i class="ok">✓</i> account:personal   IMAP ok, 14 folders<span class="xl">, ai_send=draft</span></p></div></div>
+        </div>
+        <div class="span-7 start-6 faq">
+          <div class="faq__item"><h3>Do I keep my email address?</h3><p>Yes. Sign in to Gmail or Outlook, or give it any IMAP and SMTP server. Several accounts share one folder tree.</p></div>
+          <div class="faq__item"><h3>Will pictures show in my terminal?</h3><p>Yes. It detects Kitty graphics and Sixel by itself and falls back to half-blocks. Logos too small to read that way stay as text labels.</p></div>
+          <div class="faq__item"><h3>Where are email passwords kept?</h3><p>In the macOS Keychain or the Linux Secret Service. A machine with neither gets an encrypted file, unlocked by a passphrase.</p></div>
+          <div class="faq__item"><h3>Does the client need an AI agent?</h3><p>No. The MCP server and the <code>--json</code> commands sit unused until you connect something to them.</p></div>
+          <div class="faq__item"><h3>Is there a Windows client?</h3><p>Only inside WSL. The installer supports macOS and Linux.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
 
-  <footer class="site-footer wrap"><a class="wordmark" href="#"><span class="logo-mark" aria-hidden="true">m<span>_</span></span>monospace<span class="domain">.email</span></a><p>A little more at home in your terminal.</p><div><a href="https://arp244.dev">An arp244 project <span aria-hidden="true">↗</span></a><a href="https://github.com/tanmaysheoran/monospace.email">Source <span aria-hidden="true">↗</span></a><a href="https://github.com/tanmaysheoran/monospace.email/blob/main/LICENSE">MIT</a></div></footer>
+<footer class="footer closing ground-brand" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Bring your inbox to the terminal</h2><p class="t-lead">Free under the MIT licence, for macOS and Linux.</p></div>
+        <a class="btn btn--primary" href="#install">Install monospace<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <p class="close__word cells" aria-hidden="true" data-cells><span>m</span><span>o</span><span>n</span><span>o</span><span>s</span><span>p</span><span>a</span><span>c</span><span class="is-on">e</span></p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-5 stack-4">
+          <p class="footer__lede">Email in your terminal, open source.</p>
+        </div>
+        <div class="span-2 start-6 footer__col"><h3>Client</h3><ul><li><a href="#pictures">Pictures</a></li><li><a href="#keys">Keys</a></li><li><a href="#servers">Servers</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Agents</h3><ul><li><a href="#agents">Send policy</a></li><li><a href="https://github.com/tanmaysheoran/monospace.email#let-your-ai-read-your-mail-safely">MCP setup</a></li></ul></div>
+        <div class="span-3 footer__col"><h3>Project</h3><ul><li><a href="https://github.com/tanmaysheoran/monospace.email">GitHub</a></li><li><a href="#changes">Changes</a></li><li><a href="https://arp244.dev">arp244.dev</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 monospace.email &nbsp; <a href="https://github.com/tanmaysheoran/monospace.email/blob/main/LICENSE">MIT licence</a></span>
+        <a class="credits" href="https://commons.wikimedia.org/wiki/File:Cycling_in_the_countryside_(Unsplash).jpg">Photograph via Wikimedia Commons</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="client.js"></script>
+<script type="module" src="script.js"></script>
 </body>
 </html>
